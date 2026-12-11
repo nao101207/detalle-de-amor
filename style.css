@@ -1,0 +1,1465 @@
+:root {
+    --papel: #f4e8d3;
+    --papel-claro: #fff9ed;
+    --tinta: #75594c;
+    --rosa: #d98282;
+    --vino: #98545c;
+    --dorado: #bd9b69;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    width: 100%;
+    min-height: 100%;
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    color: var(--tinta);
+    font-family: "Cormorant Garamond", serif;
+    background:
+        radial-gradient(#d9c5a7 0.7px, transparent 0.7px),
+        #f2e4cf;
+    background-size: 5px 5px;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+
+img {
+    max-width: 100%;
+}
+
+.oculto {
+    display: none !important;
+}
+
+
+/* PORTADA */
+
+.portada {
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding:
+        max(25px, env(safe-area-inset-top))
+        max(16px, env(safe-area-inset-right))
+        max(30px, env(safe-area-inset-bottom))
+        max(16px, env(safe-area-inset-left));
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+    background:
+        radial-gradient(#d9c5a7 0.7px, transparent 0.7px),
+        #f2e4cf;
+    background-size: 5px 5px;
+}
+
+.estrellitas {
+    color: var(--dorado);
+    font-size: 24px;
+    margin-bottom: 12px;
+}
+
+.subtitulo-portada,
+.mini-titulo,
+.etiqueta-libro {
+    letter-spacing: 2.5px;
+    font-size: 11px;
+    color: var(--vino);
+    text-transform: uppercase;
+}
+
+.portada h1 {
+    font-family: "Great Vibes", cursive;
+    font-size: clamp(39px, 7vw, 70px);
+    font-weight: 400;
+    color: #a75e66;
+    margin: 12px 0;
+}
+
+.texto-portada {
+    width: min(100%, 440px);
+    font-size: 19px;
+    line-height: 1.5;
+    margin-bottom: 8px;
+}
+
+
+/* MUÑEQUITA */
+
+.escenario {
+    position: relative;
+    width: min(100%, 430px);
+    height: 390px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.brillito {
+    position: absolute;
+    z-index: 1;
+    color: #d68b91;
+    font-size: 25px;
+    animation: brillar 2s ease-in-out infinite;
+}
+
+.brillo-1 {
+    top: 65px;
+    left: 16%;
+}
+
+.brillo-2 {
+    top: 125px;
+    right: 15%;
+    animation-delay: .5s;
+}
+
+.brillo-3 {
+    top: 35px;
+    right: 30%;
+    animation-delay: 1s;
+}
+
+.brillo-4 {
+    top: 190px;
+    left: 20%;
+    animation-delay: 1.4s;
+}
+
+@keyframes brillar {
+    0%, 100% {
+        opacity: .4;
+        transform: scale(.8) rotate(0);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.2) rotate(15deg);
+    }
+}
+
+.chibi-nueva {
+    position: absolute;
+    z-index: 2;
+    bottom: 18px;
+    left: 50%;
+    width: 210px;
+    height: 340px;
+    transform: translateX(-50%);
+    transform-origin: bottom center;
+    animation: caminarBonito 1.4s ease-in-out infinite;
+}
+
+.sombra-chibi {
+    position: absolute;
+    bottom: 0;
+    left: 35px;
+    width: 140px;
+    height: 15px;
+    background: #8d5b5540;
+    border-radius: 50%;
+    filter: blur(6px);
+    animation: sombraCaminar 1.4s ease-in-out infinite;
+}
+
+.pelo-largo {
+    position: absolute;
+    z-index: 1;
+    top: 12px;
+    left: 9px;
+    width: 192px;
+    height: 205px;
+    background: linear-gradient(135deg, #292124, #171416);
+    border: 4px solid #21191b;
+    border-radius: 48% 48% 40% 40%;
+}
+
+.mechon {
+    position: absolute;
+    top: 115px;
+    width: 45px;
+    height: 125px;
+    background: linear-gradient(90deg, #171416, #33272a);
+    border: 4px solid #21191b;
+}
+
+.mechon-izq {
+    left: -5px;
+    border-radius: 20% 20% 45% 55%;
+    transform: rotate(5deg);
+}
+
+.mechon-der {
+    right: -5px;
+    border-radius: 20% 20% 55% 45%;
+    transform: rotate(-5deg);
+}
+
+.cabeza-chibi {
+    position: absolute;
+    z-index: 3;
+    top: 23px;
+    left: 26px;
+    width: 158px;
+    height: 153px;
+    background: #d99a77;
+    border: 3px solid #382725;
+    border-radius: 47% 47% 45% 45%;
+    box-shadow: inset -7px -6px 0 #c78368;
+    animation: cabezaBalanceo 1.4s ease-in-out infinite;
+}
+
+.orejita {
+    position: absolute;
+    z-index: -1;
+    top: 70px;
+    width: 28px;
+    height: 39px;
+    background: #d99a77;
+    border: 3px solid #382725;
+    border-radius: 50%;
+}
+
+.orejita-izq {
+    left: -16px;
+}
+
+.orejita-der {
+    right: -16px;
+}
+
+.cara-chibi {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    overflow: hidden;
+}
+
+.flequillo-chibi {
+    position: absolute;
+    top: -8px;
+    left: -5px;
+    width: 165px;
+    height: 75px;
+    background: #211a1c;
+    border-radius: 48% 50% 45% 35%;
+    clip-path: polygon(
+        0 0, 100% 0, 100% 75%, 83% 70%,
+        72% 100%, 59% 68%, 45% 94%,
+        31% 66%, 15% 85%, 0 100%
+    );
+}
+
+.mecha {
+    position: absolute;
+    height: 3px;
+    background: #594347;
+    border-radius: 50%;
+}
+
+.mecha-1 {
+    top: 18px;
+    left: 20px;
+    width: 55px;
+    transform: rotate(-30deg);
+}
+
+.mecha-2 {
+    top: 10px;
+    right: 20px;
+    width: 45px;
+    transform: rotate(25deg);
+}
+
+.mecha-3 {
+    top: 35px;
+    left: 85px;
+    width: 38px;
+    transform: rotate(65deg);
+}
+
+.ojo-chibi {
+    position: absolute;
+    top: 82px;
+    width: 32px;
+    height: 39px;
+    background: #241a19;
+    border-radius: 50%;
+    box-shadow: inset 3px 3px 0 #49312e;
+}
+
+.ojo-chibi-izq {
+    left: 29px;
+}
+
+.ojo-chibi-der {
+    right: 29px;
+}
+
+.ojo-chibi i {
+    position: absolute;
+    top: 5px;
+    left: 7px;
+    width: 11px;
+    height: 13px;
+    background: white;
+    border-radius: 50%;
+}
+
+.ojo-chibi i::after {
+    content: "";
+    position: absolute;
+    right: -7px;
+    bottom: 0;
+    width: 5px;
+    height: 5px;
+    background: white;
+    border-radius: 50%;
+}
+
+.rubor-chibi {
+    position: absolute;
+    top: 119px;
+    width: 27px;
+    height: 12px;
+    background: #ed8b8c;
+    border-radius: 50%;
+    opacity: .8;
+}
+
+.rubor-izq {
+    left: 9px;
+}
+
+.rubor-der {
+    right: 9px;
+}
+
+.naricita {
+    position: absolute;
+    top: 125px;
+    left: 76px;
+    width: 6px;
+    height: 5px;
+    background: #a85e57;
+    border-radius: 50%;
+}
+
+.sonrisita {
+    position: absolute;
+    top: 133px;
+    left: 72px;
+    width: 15px;
+    height: 8px;
+    border-bottom: 2px solid #874a48;
+    border-radius: 50%;
+}
+
+.cuellito {
+    position: absolute;
+    z-index: 2;
+    top: 166px;
+    left: 83px;
+    width: 36px;
+    height: 27px;
+    background: #d99a77;
+    border: 3px solid #382725;
+}
+
+.vestido-chibi {
+    position: absolute;
+    z-index: 3;
+    top: 184px;
+    left: 39px;
+    width: 132px;
+    height: 104px;
+    background: linear-gradient(135deg, #e88e91, #c95f72);
+    border: 4px solid #442a2b;
+    border-radius: 35% 35% 17% 17%;
+    transform-origin: top center;
+    animation: vestidoBalanceo 1.4s ease-in-out infinite;
+}
+
+.cuello-vestido {
+    position: absolute;
+    top: -3px;
+    left: 43px;
+    width: 38px;
+    height: 18px;
+    background: #fff0e6;
+    border: 3px solid #442a2b;
+    border-top: 0;
+    border-radius: 0 0 50% 50%;
+}
+
+.flor-vestido {
+    position: absolute;
+    top: 35px;
+    left: 55px;
+    color: #ffe9d5;
+    font-size: 20px;
+}
+
+.falda-vestido {
+    position: absolute;
+    bottom: -3px;
+    left: -5px;
+    width: 133px;
+    height: 30px;
+    background: #bd526a;
+    border: 3px solid #442a2b;
+    border-radius: 10% 10% 45% 45%;
+}
+
+.brazo-chibi {
+    position: absolute;
+    z-index: 4;
+    top: 195px;
+    width: 32px;
+    height: 70px;
+    background: #d99a77;
+    border: 3px solid #382725;
+    border-radius: 25px;
+    transform-origin: top center;
+}
+
+.brazo-chibi-izq {
+    left: 25px;
+    transform: rotate(-35deg);
+    animation: brazoIzqCaminar 1.4s ease-in-out infinite;
+}
+
+.brazo-chibi-der {
+    right: 25px;
+    transform: rotate(35deg);
+    animation: brazoDerCaminar 1.4s ease-in-out infinite;
+}
+
+.mano-chibi {
+    position: absolute;
+    z-index: 6;
+    top: 248px;
+    width: 27px;
+    height: 27px;
+    background: #e0a17e;
+    border: 3px solid #382725;
+    border-radius: 50%;
+}
+
+.mano-izq {
+    left: 25px;
+}
+
+.mano-der {
+    right: 25px;
+}
+
+.piernas-chibi {
+    position: absolute;
+    z-index: 2;
+    top: 277px;
+    left: 54px;
+    display: flex;
+    gap: 7px;
+}
+
+.pierna-chibi {
+    width: 43px;
+    height: 43px;
+    background: #f5d4d0;
+    border: 3px solid #382725;
+    border-radius: 8px 8px 15px 15px;
+    transform-origin: top center;
+}
+
+.pierna-chibi-izq {
+    animation: piernaIzqCaminar 1.4s ease-in-out infinite;
+}
+
+.pierna-chibi-der {
+    animation: piernaDerCaminar 1.4s ease-in-out infinite;
+}
+
+.zapato-chibi {
+    position: absolute;
+    z-index: 4;
+    top: 309px;
+    width: 55px;
+    height: 28px;
+    background: #60475c;
+    border: 3px solid #382725;
+    border-radius: 50% 45% 40% 40%;
+}
+
+.zapato-chibi-izq {
+    left: 43px;
+    animation: zapatoIzqCaminar 1.4s ease-in-out infinite;
+}
+
+.zapato-chibi-der {
+    right: 43px;
+    animation: zapatoDerCaminar 1.4s ease-in-out infinite;
+}
+
+.corazon-regalo {
+    position: absolute;
+    z-index: 8;
+    top: 206px;
+    left: 69px;
+    width: 75px;
+    height: 67px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #ef737b;
+    border: 3px solid #713c47;
+    border-radius: 13px;
+    transform: rotate(-3deg);
+    box-shadow: 0 4px 0 #b84d5c;
+    animation: corazonMovimiento 1.4s ease-in-out infinite;
+}
+
+.corazon-regalo span {
+    color: #fff1e9;
+    font-size: 40px;
+    text-shadow: 1px 2px 0 #c95161;
+}
+
+
+/* ANIMACIONES */
+
+@keyframes caminarBonito {
+    0%, 100% {
+        transform: translateX(-50%) translateY(0) rotate(0);
+    }
+
+    25% {
+        transform: translateX(-50%) translateY(-6px) rotate(-1deg);
+    }
+
+    50% {
+        transform: translateX(-50%) translateY(0) rotate(0);
+    }
+
+    75% {
+        transform: translateX(-50%) translateY(-6px) rotate(1deg);
+    }
+}
+
+@keyframes cabezaBalanceo {
+    0%, 100% {
+        transform: rotate(0);
+    }
+
+    25% {
+        transform: rotate(-2deg);
+    }
+
+    75% {
+        transform: rotate(2deg);
+    }
+}
+
+@keyframes vestidoBalanceo {
+    0%, 100% {
+        transform: rotate(0);
+    }
+
+    50% {
+        transform: rotate(2deg);
+    }
+}
+
+@keyframes brazoIzqCaminar {
+    0%, 100% {
+        transform: rotate(-35deg);
+    }
+
+    50% {
+        transform: rotate(-20deg);
+    }
+}
+
+@keyframes brazoDerCaminar {
+    0%, 100% {
+        transform: rotate(35deg);
+    }
+
+    50% {
+        transform: rotate(20deg);
+    }
+}
+
+@keyframes piernaIzqCaminar {
+    0%, 100% {
+        transform: rotate(12deg);
+    }
+
+    50% {
+        transform: rotate(-12deg);
+    }
+}
+
+@keyframes piernaDerCaminar {
+    0%, 100% {
+        transform: rotate(-12deg);
+    }
+
+    50% {
+        transform: rotate(12deg);
+    }
+}
+
+@keyframes zapatoIzqCaminar {
+    0%, 100% {
+        transform: translateY(0) rotate(5deg);
+    }
+
+    50% {
+        transform: translateY(-5px) rotate(-5deg);
+    }
+}
+
+@keyframes zapatoDerCaminar {
+    0%, 100% {
+        transform: translateY(-5px) rotate(-5deg);
+    }
+
+    50% {
+        transform: translateY(0) rotate(5deg);
+    }
+}
+
+@keyframes corazonMovimiento {
+    0%, 100% {
+        transform: rotate(-3deg) translateY(0);
+    }
+
+    50% {
+        transform: rotate(3deg) translateY(-5px);
+    }
+}
+
+@keyframes sombraCaminar {
+    0%, 100% {
+        transform: scaleX(1);
+        opacity: .6;
+    }
+
+    50% {
+        transform: scaleX(.8);
+        opacity: .3;
+    }
+}
+
+
+/* BOTONES */
+
+.dialogo {
+    min-height: 43px;
+    max-width: 90%;
+    padding: 10px 22px;
+    margin: 3px 0 16px;
+    border: 1px solid #dcb9ad;
+    background: #fffaf5;
+    border-radius: 30px;
+    font-size: 18px;
+    color: #98545c;
+}
+
+.boton-principal,
+.boton-musica,
+.boton-pagina,
+.volver-inicio {
+    border: none;
+    border-radius: 30px;
+    transition: .25s;
+}
+
+.boton-principal {
+    background: #a85f68;
+    color: white;
+    padding: 13px 28px;
+    font-size: 18px;
+    box-shadow: 0 5px 15px #a85f6835;
+}
+
+.boton-principal:hover {
+    transform: translateY(-3px);
+    background: #914d57;
+}
+
+.boton-musica {
+    margin-top: 12px;
+    padding: 9px 19px;
+    background: #fffaf5;
+    border: 1px solid #d9b8aa;
+    color: #965a60;
+    font-size: 15px;
+}
+
+
+/* LIBRO */
+
+.contenido {
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding:
+        max(25px, env(safe-area-inset-top))
+        max(12px, env(safe-area-inset-right))
+        max(35px, env(safe-area-inset-bottom))
+        max(12px, env(safe-area-inset-left));
+}
+
+.encabezado-libro {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.encabezado-libro h2 {
+    font-family: "Great Vibes", cursive;
+    font-size: clamp(36px, 6vw, 54px);
+    color: #9d5962;
+    font-weight: 400;
+    margin: 8px 0;
+}
+
+.adorno {
+    display: block;
+    color: #bd9b69;
+    letter-spacing: 4px;
+}
+
+.libro-contenedor {
+    width: 100%;
+    max-width: 1050px;
+    margin: auto;
+}
+
+.libro {
+    width: 100%;
+    position: relative;
+}
+
+.spread {
+    display: none;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 0;
+    width: 100%;
+    min-height: 590px;
+    animation: aparecer .4s ease;
+}
+
+.spread.activo {
+    display: grid;
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(7px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.pagina {
+    position: relative;
+    min-width: 0;
+    padding: 42px 40px;
+    background:
+        linear-gradient(#fffdf7e8, #fffdf7e8),
+        repeating-linear-gradient(
+            0deg,
+            transparent 0,
+            transparent 29px,
+            #e7d9c7 30px
+        );
+    border: 1px solid #e1d1bd;
+    box-shadow: 0 8px 25px #72534a18;
+    overflow: hidden;
+}
+
+.pagina-izquierda {
+    border-radius: 12px 0 0 12px;
+}
+
+.pagina-derecha {
+    border-radius: 0 12px 12px 0;
+}
+
+.pagina-izquierda::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 15px;
+    height: 100%;
+    background: linear-gradient(90deg, #8d6c5015, transparent);
+}
+
+.pagina-derecha::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 15px;
+    height: 100%;
+    background: linear-gradient(90deg, #8d6c5015, transparent);
+}
+
+.numero-pagina {
+    position: absolute;
+    top: 17px;
+    right: 23px;
+    color: #b69b7e;
+    font-size: 13px;
+}
+
+.contenido-pagina {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 430px;
+    margin: 0 auto;
+}
+
+.contenido-pagina h2 {
+    color: #98545c;
+    font-size: clamp(25px, 3vw, 34px);
+    line-height: 1.2;
+    text-align: center;
+    margin: 12px 0 22px;
+    font-weight: 600;
+    overflow-wrap: break-word;
+}
+
+.contenido-pagina p {
+    font-size: 19px;
+    line-height: 1.55;
+    text-align: justify;
+    margin: 0 0 15px;
+    overflow-wrap: break-word;
+}
+
+.contenido-pagina .mini-titulo {
+    text-align: center;
+    font-size: 10px;
+    line-height: 1.5;
+    margin-bottom: 8px;
+}
+
+.centrado {
+    text-align: center;
+    padding-top: 55px;
+}
+
+.centrado p {
+    text-align: center;
+}
+
+.titulo-caligrafia {
+    font-family: "Great Vibes", cursive;
+    font-size: clamp(40px, 5vw, 58px) !important;
+    font-weight: 400 !important;
+}
+
+.dibujo-corazon {
+    text-align: center;
+    color: #d47c83;
+    font-size: 60px;
+    margin: 15px 0;
+}
+
+.dibujo-corazon.grande {
+    font-size: 85px;
+}
+
+.texto-destacado {
+    text-align: center !important;
+    color: #92535b;
+    font-size: 21px !important;
+    font-style: italic;
+}
+
+.firma {
+    display: block;
+    margin-top: 25px;
+    text-align: right;
+    font-family: "Great Vibes", cursive;
+    color: #a65d67;
+    font-size: 30px;
+}
+
+.frase-destacada {
+    margin: 25px 0;
+    padding: 16px;
+    border-left: 3px solid #c98b87;
+    background: #f8e9e5a6;
+    color: #95565d;
+    font-size: 21px;
+    font-style: italic;
+    line-height: 1.4;
+    text-align: center;
+}
+
+.poema {
+    padding: 12px 8px;
+    color: #76504e;
+    font-size: 21px;
+    line-height: 1.8;
+    font-style: italic;
+    text-align: center;
+    white-space: pre-line;
+}
+
+.adorno-final {
+    color: #d47c83;
+    text-align: center;
+    font-size: 40px;
+    margin-top: 15px;
+}
+
+.lista-cariño {
+    padding-left: 24px;
+    margin: 20px 0;
+}
+
+.lista-cariño li {
+    padding: 8px 0;
+    font-size: 19px;
+    line-height: 1.4;
+}
+
+
+/* MARCOS DE FOTOS VERTICALES 9:16 */
+
+.foto-marco {
+    width: min(100%, 260px);
+    aspect-ratio: 9 / 16;
+    height: auto;
+    margin: 18px auto;
+    padding: 9px;
+    background: white;
+    border: 1px solid #dfcdbd;
+    box-shadow: 0 5px 15px #6f4b4020;
+    transform: rotate(-1deg);
+}
+
+.foto-marco img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 9 / 16;
+    object-fit: contain;
+    object-position: center;
+    background: white;
+}
+
+.pie-foto {
+    color: #9b6867;
+    text-align: center !important;
+    font-style: italic;
+    font-size: 16px !important;
+}
+
+.foto-decorativa {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle, #f9e8df, #fffaf0);
+    transform: rotate(0);
+}
+
+.foto-decorativa span {
+    font-family: "Great Vibes", cursive;
+    font-size: 85px;
+    color: #a75e66;
+}
+
+.foto-decorativa small {
+    letter-spacing: 3px;
+    color: #a77b69;
+    text-transform: uppercase;
+}
+
+
+/* CONTROLES */
+
+.controles-libro {
+    max-width: 550px;
+    margin: 25px auto 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+
+.boton-pagina {
+    padding: 11px 22px;
+    color: white;
+    background: #a75e66;
+    font-size: 16px;
+}
+
+.boton-pagina:disabled {
+    opacity: .35;
+    cursor: not-allowed;
+}
+
+#numeroPagina {
+    color: #965a60;
+    font-size: 16px;
+}
+
+.volver-inicio {
+    display: block;
+    margin: 20px auto 0;
+    padding: 10px 22px;
+    color: #98545c;
+    background: #fffaf5;
+    border: 1px solid #d9b8aa;
+    font-size: 16px;
+}
+
+
+/* TABLET */
+
+@media (max-width: 800px) {
+    .pagina {
+        padding: 38px 25px;
+    }
+
+    .spread {
+        min-height: 560px;
+    }
+
+    .contenido-pagina p {
+        font-size: 17px;
+    }
+
+    .foto-marco {
+        width: min(95%, 230px);
+        height: auto;
+        aspect-ratio: 9 / 16;
+        padding: 7px;
+    }
+}
+
+
+/* CELULARES Y IPHONE */
+
+@media (max-width: 600px) {
+
+    .portada {
+        padding:
+            max(20px, env(safe-area-inset-top))
+            12px
+            max(25px, env(safe-area-inset-bottom));
+    }
+
+    .portada h1 {
+        font-size: clamp(36px, 10vw, 45px);
+    }
+
+    .texto-portada {
+        font-size: 17px;
+        max-width: 330px;
+    }
+
+    .escenario {
+        width: 100%;
+        max-width: 360px;
+        height: 360px;
+    }
+
+    .chibi-nueva {
+        transform: translateX(-50%) scale(.94);
+        animation: caminarMovilNuevo 1.4s ease-in-out infinite;
+    }
+
+    @keyframes caminarMovilNuevo {
+        0%, 100% {
+            transform: translateX(-50%) scale(.94) translateY(0);
+        }
+
+        50% {
+            transform: translateX(-50%) scale(.94) translateY(-5px);
+        }
+    }
+
+    .contenido {
+        width: 100%;
+        min-height: 100dvh;
+        padding:
+            max(12px, env(safe-area-inset-top))
+            max(7px, env(safe-area-inset-right))
+            max(18px, env(safe-area-inset-bottom))
+            max(7px, env(safe-area-inset-left));
+    }
+
+    .encabezado-libro {
+        margin-bottom: 12px;
+    }
+
+    .encabezado-libro h2 {
+        font-size: clamp(27px, 7vw, 38px);
+        margin: 5px 0;
+    }
+
+    .etiqueta-libro {
+        font-size: 8px;
+        letter-spacing: 1.5px;
+    }
+
+    .adorno {
+        font-size: 12px;
+    }
+
+    .libro-contenedor,
+    .libro {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .spread,
+    .spread.activo {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 0;
+        width: 100%;
+        min-height: clamp(470px, 85dvh, 720px);
+        height: auto;
+    }
+
+    .spread:not(.activo) {
+        display: none;
+    }
+
+    .pagina {
+        width: 100%;
+        min-width: 0;
+        min-height: 100%;
+        height: auto;
+        padding: clamp(25px, 6vw, 38px) clamp(9px, 2.7vw, 16px) 20px;
+        border: 1px solid #e1d1bd;
+        border-radius: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .pagina-izquierda {
+        border-radius: 7px 0 0 7px;
+    }
+
+    .pagina-derecha {
+        border-radius: 0 7px 7px 0;
+    }
+
+    .pagina-izquierda::after,
+    .pagina-derecha::before {
+        display: block;
+        width: 5px;
+    }
+
+    .numero-pagina {
+        top: 9px;
+        right: 9px;
+        font-size: 8px;
+    }
+
+    .contenido-pagina {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .contenido-pagina h2 {
+        font-size: clamp(14px, 4vw, 21px);
+        line-height: 1.2;
+        margin: 9px 0 13px;
+        overflow-wrap: break-word;
+    }
+
+    .contenido-pagina p {
+        font-size: clamp(10px, 2.8vw, 14px);
+        line-height: 1.55;
+        margin-bottom: 10px;
+        text-align: left;
+        overflow-wrap: break-word;
+    }
+
+    .contenido-pagina .mini-titulo {
+        font-size: clamp(6px, 1.8vw, 9px);
+        letter-spacing: 1px;
+        line-height: 1.4;
+        text-align: center;
+        margin-bottom: 7px;
+    }
+
+    .centrado {
+        padding-top: 35px;
+    }
+
+    .centrado p {
+        text-align: center;
+    }
+
+    .titulo-caligrafia {
+        font-size: clamp(25px, 7vw, 39px) !important;
+    }
+
+    .texto-destacado {
+        font-size: clamp(12px, 3.3vw, 16px) !important;
+        line-height: 1.45 !important;
+    }
+
+    .firma {
+        font-size: clamp(19px, 5vw, 27px);
+        margin-top: 14px;
+    }
+
+    .frase-destacada {
+        padding: 9px;
+        margin: 13px 0;
+        font-size: clamp(12px, 3.2vw, 16px);
+        line-height: 1.4;
+    }
+
+    .poema {
+        padding: 5px 2px;
+        font-size: clamp(11px, 3vw, 15px);
+        line-height: 1.65;
+    }
+
+    .lista-cariño {
+        padding-left: 14px;
+        margin: 12px 0;
+    }
+
+    .lista-cariño li {
+        font-size: clamp(10px, 2.8vw, 14px);
+        line-height: 1.4;
+        padding: 5px 0;
+    }
+
+    /* FOTOS VERTICALES GRANDES EN CELULAR */
+
+    .foto-marco {
+        width: 94%;
+        max-width: 220px;
+        height: auto;
+        aspect-ratio: 9 / 16;
+        margin: 12px auto;
+        padding: 5px;
+    }
+
+    .foto-marco img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        object-position: center;
+    }
+
+    .foto-decorativa span {
+        font-size: clamp(40px, 12vw, 65px);
+    }
+
+    .foto-decorativa small {
+        font-size: 7px;
+        letter-spacing: 1px;
+    }
+
+    .pie-foto {
+        font-size: clamp(9px, 2.5vw, 12px) !important;
+        line-height: 1.4 !important;
+        text-align: center !important;
+    }
+
+    .dibujo-corazon {
+        font-size: clamp(35px, 10vw, 55px);
+        margin: 10px 0;
+    }
+
+    .dibujo-corazon.grande {
+        font-size: clamp(48px, 14vw, 70px);
+    }
+
+    .controles-libro {
+        width: 100%;
+        max-width: 350px;
+        gap: 12px;
+        margin: 16px auto 10px;
+    }
+
+    .boton-pagina {
+        padding: 9px 13px;
+        font-size: 16px;
+        min-width: 42px;
+    }
+
+    #numeroPagina {
+        font-size: 12px;
+        white-space: nowrap;
+    }
+
+    .volver-inicio {
+        font-size: 13px;
+        padding: 9px 17px;
+        margin: 12px auto;
+    }
+}
+
+
+/* CELULARES PEQUEÑOS */
+
+@media (max-width: 380px) {
+
+    .spread,
+    .spread.activo {
+        min-height: 470px;
+    }
+
+    .pagina {
+        padding-left: 8px;
+        padding-right: 8px;
+    }
+
+    .contenido-pagina h2 {
+        font-size: clamp(13px, 4vw, 17px);
+    }
+
+    .contenido-pagina p {
+        font-size: 10px;
+        line-height: 1.5;
+    }
+
+    .contenido-pagina .mini-titulo {
+        font-size: 6px;
+        letter-spacing: .8px;
+    }
+
+    .foto-marco {
+        width: 94%;
+        max-width: 190px;
+        aspect-ratio: 9 / 16;
+        height: auto;
+        padding: 4px;
+    }
+
+    .firma {
+        font-size: 19px;
+    }
+
+    .frase-destacada {
+        font-size: 11px;
+    }
+
+    .chibi-nueva {
+        transform: translateX(-50%) scale(.85);
+        animation: caminarPequenaNueva 1.4s ease-in-out infinite;
+    }
+
+    @keyframes caminarPequenaNueva {
+        0%, 100% {
+            transform: translateX(-50%) scale(.85) translateY(0);
+        }
+
+        50% {
+            transform: translateX(-50%) scale(.85) translateY(-5px);
+        }
+    }
+}
+
+
+/* IPHONE CON PANTALLA BAJA */
+
+@media (max-width: 600px) and (max-height: 700px) {
+
+    .spread,
+    .spread.activo {
+        min-height: 460px;
+    }
+
+    .pagina {
+        padding-top: 27px;
+        padding-bottom: 14px;
+    }
+
+    .foto-marco {
+        width: 85%;
+        max-width: 175px;
+        aspect-ratio: 9 / 16;
+        height: auto;
+    }
+
+    .contenido-pagina p {
+        line-height: 1.4;
+    }
+
+    .escenario {
+        height: 320px;
+    }
+
+    .chibi-nueva {
+        transform: translateX(-50%) scale(.85);
+        animation: caminarBajaNueva 1.4s ease-in-out infinite;
+    }
+
+    @keyframes caminarBajaNueva {
+        0%, 100% {
+            transform: translateX(-50%) scale(.85) translateY(0);
+        }
+
+        50% {
+            transform: translateX(-50%) scale(.85) translateY(-5px);
+        }
+    }
+}
+
+
+/* IPHONE: ZONAS SEGURAS */
+
+@supports (padding: max(0px)) {
+    body {
+        padding-left: env(safe-area-inset-left);
+        padding-right: env(safe-area-inset-right);
+    }
+}
+
+
+/* ACCESIBILIDAD */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+    }
+}
